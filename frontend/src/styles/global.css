@@ -1,0 +1,47 @@
+/*
+ * Estilos globais da Saúde-Clara.
+ * As cores e medidas ficam em variáveis CSS (custom properties) para que
+ * todos os componentes usem a mesma identidade visual (guia de estilo).
+ */
+:root {
+  /* Paleta */
+  --cor-primaria: #0f7c80;        /* verde-azulado: botões e ligações */
+  --cor-primaria-escura: #0f5257; /* títulos, cabeçalho e rodapé */
+  --cor-fundo-suave: #eaf4f3;     /* cartões e secções */
+  --cor-destaque: #f2b84b;        /* chamadas de atenção */
+  --cor-texto: #1b2b34;
+  --cor-texto-suave: #5b6b74;
+  --cor-erro: #c0392b;
+  --cor-sucesso: #1e8449;
+  --cor-branco: #ffffff;
+
+  /* Tipografia */
+  --fonte-base: 'Segoe UI', Roboto, Arial, sans-serif;
+  --fonte-titulos: Cambria, Georgia, serif;
+
+  /* Medidas */
+  --raio: 12px;
+  --sombra: 0 4px 16px rgba(15, 82, 87, 0.12);
+  --largura-max: 1120px;
+}
+
+/* Reset simples: medidas incluem padding e border */
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: var(--fonte-base);
+  color: var(--cor-texto);
+  background: var(--cor-branco);
+  line-height: 1.5;
+}
+
+h1, h2, h3 { font-family: var(--fonte-titulos); color: var(--cor-primaria-escura); }
+
+a { color: var(--cor-primaria); }
+
+/* Foco visível para quem navega com teclado (acessibilidade) */
+:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+
+/* Contentor centrado usado pelas páginas */
+.contentor { width: 100%; max-width: var(--largura-max); margin: 0 auto; padding: 0 1.25rem; }
