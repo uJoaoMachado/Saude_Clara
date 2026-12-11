@@ -35,3 +35,32 @@ export async function login(email, password) {
 
   return pedido('/api/auth/login', { metodo: 'POST', corpo: { email, password } })
 }
+
+// ---------------------------------------------------------------------------
+// Sessão: o token e os dados do utilizador ficam guardados no browser.
+// - "Lembrar-me" ligado  -> localStorage (mantém-se ao fechar o browser)
+// - "Lembrar-me" desligado -> sessionStorage (apaga-se ao fechar o separador)
+// ---------------------------------------------------------------------------
+const CHAVE_SESSAO = 'saudeclara.sessao'
+
+/** Guarda { token, utilizador } no armazenamento certo. */
+export function guardarSessao(sessao, lembrar) {
+  const armazenamento = lembrar ? localStorage : sessionStorage
+  armazenamento.setItem(CHAVE_SESSAO, JSON.stringify(sessao))
+}
+
+/** Devolve a sessão guardada, ou null se não houver. */
+export function obterSessao() {
+  const texto = localStorage.getItem(CHAVE_SESSAO) || sessionStorage.getItem(CHAVE_SESSAO)
+  try {
+    return texto ? JSON.parse(texto) : null
+  } catch {
+    return null // dados corrompidos: tratar como sem sessão
+  }
+}
+
+/** Apaga a sessão dos dois armazenamentos (terminar sessão). */
+export function terminarSessao() {
+  localStorage.removeItem(CHAVE_SESSAO)
+  sessionStorage.removeItem(CHAVE_SESSAO)
+}
