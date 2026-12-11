@@ -5,6 +5,8 @@ import Layout from './components/layout/Layout.jsx'
 import Home from './pages/Home.jsx'
 import NotFound from './pages/NotFound.jsx'
 import Login from './pages/Login/Login.jsx'
+import Perfil from './pages/Perfil/Perfil.jsx'
+import RotaProtegida from './components/auth/RotaProtegida.jsx'
 
 function App() {
   return (
@@ -12,6 +14,10 @@ function App() {
       <Route element={<Layout />}>
         <Route path="/" element={<Home />} />
         <Route path="/login" element={<Login />} />
+        {/* Páginas só para quem tem sessão iniciada */}
+        <Route element={<RotaProtegida />}>
+          <Route path="/perfil" element={<Perfil />} />
+        </Route>
         {/* "*" apanha qualquer endereço que não exista */}
         <Route path="*" element={<NotFound />} />
       </Route>
