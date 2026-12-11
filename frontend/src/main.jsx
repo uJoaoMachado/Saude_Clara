@@ -1,0 +1,19 @@
+// Ponto de entrada da aplicação React.
+// - createRoot: liga o React ao <div id="root"> do index.html.
+// - BrowserRouter: ativa a navegação entre páginas sem recarregar o site.
+// - StrictMode: em desenvolvimento, avisa sobre más práticas no código.
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+// Os estilos globais são importados antes da App para que os estilos de cada
+// componente (importados depois) possam sobrepor-se às regras gerais.
+import './styles/global.css'
+import App from './App.jsx'
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <BrowserRouter>
+      <App />
+    </BrowserRouter>
+  </StrictMode>,
+)

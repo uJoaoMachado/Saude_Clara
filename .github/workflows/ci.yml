@@ -26,13 +26,30 @@ jobs:
             echo "exists=false" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Preparar Node.js
-        if: steps.frontend.outputs.exists == 'true'
+      # A cache do npm só funciona se existir package-lock.json; sem ele o
+      # setup-node falha. Por isso há duas variantes deste passo.
+      - name: Verificar package-lock.json
+        id: lockfile
+        run: |
+          if [ -f frontend/package-lock.json ]; then
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Preparar Node.js (com cache)
+        if: steps.frontend.outputs.exists == 'true' && steps.lockfile.outputs.exists == 'true'
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
           cache-dependency-path: frontend/package-lock.json
+
+      - name: Preparar Node.js (sem cache)
+        if: steps.frontend.outputs.exists == 'true' && steps.lockfile.outputs.exists == 'false'
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
 
       - name: Instalar dependências do frontend
         if: steps.frontend.outputs.exists == 'true'
