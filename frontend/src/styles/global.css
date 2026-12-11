@@ -45,3 +45,39 @@ a { color: var(--cor-primaria); }
 
 /* Contentor centrado usado pelas páginas */
 .contentor { width: 100%; max-width: var(--largura-max); margin: 0 auto; padding: 0 1.25rem; }
+
+/* Ligação "saltar para o conteúdo": só aparece quando recebe foco */
+.saltar-conteudo {
+  position: absolute;
+  left: -9999px;
+}
+.saltar-conteudo:focus {
+  left: 1rem;
+  top: 1rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--cor-branco);
+}
+
+/* A área principal ocupa pelo menos a altura do ecrã, para o rodapé ficar em baixo */
+.conteudo-principal { min-height: calc(100vh - 68px - 160px); }
+
+/* Botões reutilizáveis em toda a plataforma */
+.botao {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.4rem;
+  border-radius: 999px;
+  border: 2px solid var(--cor-primaria);
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.botao--primario { background: var(--cor-primaria); color: var(--cor-branco); }
+.botao--primario:hover { background: var(--cor-primaria-escura); border-color: var(--cor-primaria-escura); }
+.botao--secundario { background: transparent; color: var(--cor-primaria); }
+.botao--secundario:hover { background: var(--cor-fundo-suave); }
+.botao:disabled { opacity: 0.6; cursor: not-allowed; }
