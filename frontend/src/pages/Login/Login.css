@@ -85,3 +85,22 @@
   background: #fdecea;
   color: var(--cor-erro);
 }
+
+/* Campo da palavra-passe com o botão Mostrar/Esconder dentro */
+.campo__com-botao { position: relative; }
+.campo__com-botao input { padding-right: 6rem; }
+.campo__botao-ver {
+  position: absolute;
+  top: 50%;
+  right: 0.5rem;
+  transform: translateY(-50%);
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--cor-fundo-suave);
+  color: var(--cor-primaria-escura);
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
