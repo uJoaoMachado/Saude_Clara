@@ -68,3 +68,10 @@
   .login__painel { display: none; }
   .login__formulario { padding: 1.75rem; }
 }
+
+/* Mensagens de erro por campo */
+.campo__erro { margin: 0; color: var(--cor-erro); font-size: 0.9rem; }
+.campo input[aria-invalid='true'] { border-color: var(--cor-erro); }
+
+/* Retira o espaço branco entre a secção e o rodapé */
+.login { margin-bottom: -4rem; }
