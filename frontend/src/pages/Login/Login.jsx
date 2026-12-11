@@ -1,16 +1,32 @@
 // Página de login (US_B006): permite aos utilizadores registados entrar na plataforma.
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
+import { validarEmail, validarPalavraPasse } from '../../utils/validacao.js'
 import './Login.css'
 
 function Login() {
   // dados: valores escritos pelo utilizador nos campos do formulário
   const [dados, setDados] = useState({ email: '', password: '' })
 
+  // erros: mensagem de erro de cada campo ('' = sem erro)
+  const [erros, setErros] = useState({ email: '', password: '' })
+
   /** Atualiza o campo alterado (usa o atributo name do input). */
   function atualizarCampo(evento) {
     const { name, value } = evento.target
     setDados((anteriores) => ({ ...anteriores, [name]: value }))
+    // Ao corrigir um campo, o erro desse campo desaparece
+    if (erros[name]) setErros((anteriores) => ({ ...anteriores, [name]: '' }))
+  }
+
+  /** Valida todos os campos; devolve true se o formulário estiver correto. */
+  function validar() {
+    const novosErros = {
+      email: validarEmail(dados.email),
+      password: validarPalavraPasse(dados.password),
+    }
+    setErros(novosErros)
+    return !novosErros.email && !novosErros.password
   }
 
   return (
@@ -38,7 +54,10 @@ function Login() {
                 placeholder="nome@escola.pt"
                 value={dados.email}
                 onChange={atualizarCampo}
+                aria-invalid={Boolean(erros.email)}
+                aria-describedby={erros.email ? 'erro-email' : undefined}
               />
+              {erros.email && <p id="erro-email" className="campo__erro">{erros.email}</p>}
             </div>
 
             <div className="campo">
@@ -50,7 +69,10 @@ function Login() {
                 autoComplete="current-password"
                 value={dados.password}
                 onChange={atualizarCampo}
+                aria-invalid={Boolean(erros.password)}
+                aria-describedby={erros.password ? 'erro-password' : undefined}
               />
+              {erros.password && <p id="erro-password" className="campo__erro">{erros.password}</p>}
             </div>
 
             <button type="submit" className="botao botao--primario login__entrar">
