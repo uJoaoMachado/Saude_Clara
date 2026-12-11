@@ -24,3 +24,14 @@ export async function obterPerfil(token, idUtilizador) {
   }
   return pedido('/api/perfil', { token })
 }
+
+/** Atualiza os dados do perfil e devolve o perfil já gravado. */
+export async function atualizarPerfil(token, idUtilizador, dados) {
+  if (USAR_MOCK) {
+    await esperar(500)
+    const atualizado = { ...dados, id: idUtilizador }
+    localStorage.setItem(chaveMock(idUtilizador), JSON.stringify(atualizado))
+    return atualizado
+  }
+  return pedido('/api/perfil', { metodo: 'PUT', corpo: dados, token })
+}
