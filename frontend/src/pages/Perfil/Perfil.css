@@ -1,0 +1,53 @@
+/* Página de perfil */
+.perfil { padding-top: 2.5rem; max-width: 760px; }
+.perfil h1 { margin-bottom: 1.5rem; }
+.perfil__estado { padding-top: 3rem; }
+
+.perfil__cartao {
+  padding: 2rem;
+  border-radius: 20px;
+  background: var(--cor-branco);
+  box-shadow: var(--sombra);
+}
+
+/* Avatar redondo com as iniciais, ao lado do nome */
+.perfil__topo { display: flex; align-items: center; gap: 1.25rem; margin-bottom: 1.75rem; }
+.perfil__avatar {
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  font-size: 2rem;
+  font-weight: 700;
+}
+.perfil__nome { margin: 0; font-size: 1.6rem; }
+.perfil__email { margin: 0.2rem 0 0; color: var(--cor-texto-suave); }
+
+/* Dados em grelha de duas colunas (uma em telemóvel) */
+.perfil__dados {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin: 0;
+}
+.perfil__dados div { padding: 1rem; border-radius: 12px; background: var(--cor-fundo-suave); }
+.perfil__dados dt { font-size: 0.85rem; color: var(--cor-texto-suave); }
+.perfil__dados dd { margin: 0.2rem 0 0; font-weight: 600; }
+.perfil__perfil { text-transform: capitalize; }
+
+.perfil__aviso {
+  margin: 1.25rem 0 0;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  background: #fdf4e3;
+  border: 1px solid var(--cor-destaque);
+}
+
+@media (max-width: 640px) {
+  .perfil__dados { grid-template-columns: 1fr; }
+  .perfil__cartao { padding: 1.25rem; }
+}
