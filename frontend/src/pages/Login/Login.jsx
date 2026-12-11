@@ -27,6 +27,9 @@ function Login() {
     if (erros[name]) setErros((anteriores) => ({ ...anteriores, [name]: '' }))
   }
 
+  // lembrar: se true, a sessão fica guardada mesmo depois de fechar o browser
+  const [lembrar, setLembrar] = useState(false)
+
   // mostrarPalavraPasse: alterna o campo entre texto escondido e visível
   const [mostrarPalavraPasse, setMostrarPalavraPasse] = useState(false)
 
@@ -53,7 +56,7 @@ function Login() {
 
     setACarregar(true)
     try {
-      await entrar(dados.email, dados.password)
+      await entrar(dados.email, dados.password, lembrar)
       navegar(destino, { replace: true })
     } catch (erro) {
       setErroServidor(erro.message)
@@ -121,6 +124,18 @@ function Login() {
                 </button>
               </div>
               {erros.password && <p id="erro-password" className="campo__erro">{erros.password}</p>}
+            </div>
+
+            <div className="login__opcoes">
+              <label className="login__lembrar">
+                <input
+                  type="checkbox"
+                  checked={lembrar}
+                  onChange={(evento) => setLembrar(evento.target.checked)}
+                />
+                Lembrar-me
+              </label>
+              <Link to="/recuperar-palavra-passe">Esqueci-me da palavra-passe</Link>
             </div>
 
             <button type="submit" className="botao botao--primario login__entrar" disabled={aCarregar}>
