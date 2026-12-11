@@ -75,3 +75,13 @@
 
 /* Retira o espaço branco entre a secção e o rodapé */
 .login { margin-bottom: -4rem; }
+
+/* Alerta de erro devolvido pela API */
+.login__alerta {
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  border: 1px solid rgba(192, 57, 43, 0.35);
+  background: #fdecea;
+  color: var(--cor-erro);
+}
