@@ -36,6 +36,29 @@ function Perfil() {
   const [aCarregar, setACarregar] = useState(true)
   const [erroCarregar, setErroCarregar] = useState('')
 
+  // aEditar: alterna entre ver os dados e o formulário de edição
+  const [aEditar, setAEditar] = useState(false)
+  // formulario: cópia dos dados que o utilizador está a alterar
+  const [formulario, setFormulario] = useState(null)
+
+  /** Abre o formulário com os valores atuais do perfil. */
+  function iniciarEdicao() {
+    setFormulario({ ...perfil })
+    setAEditar(true)
+  }
+
+  /** Fecha o formulário sem gravar (as alterações são descartadas). */
+  function cancelarEdicao() {
+    setFormulario(null)
+    setAEditar(false)
+  }
+
+  /** Atualiza o campo alterado no formulário (usa o atributo name). */
+  function atualizarCampo(evento) {
+    const { name, value } = evento.target
+    setFormulario((anterior) => ({ ...anterior, [name]: value }))
+  }
+
   // Carrega o perfil uma vez, quando a página abre
   useEffect(() => {
     obterPerfil(token, utilizador.id)
@@ -63,13 +86,55 @@ function Perfil() {
           </div>
         </div>
 
-        {/* Dados pessoais em lista de definições (rótulo + valor) */}
+        {aEditar ? (
+          /* Formulário de edição */
+          <form className="perfil__formulario" noValidate>
+            <div className="campo">
+              <label htmlFor="nome">Nome</label>
+              <input id="nome" name="nome" value={formulario.nome} onChange={atualizarCampo} autoComplete="name" />
+            </div>
+            <div className="campo">
+              <label htmlFor="email">Email</label>
+              <input id="email" name="email" type="email" value={formulario.email} onChange={atualizarCampo} autoComplete="email" />
+            </div>
+            <div className="campo">
+              <label htmlFor="dataNascimento">Data de nascimento</label>
+              <input id="dataNascimento" name="dataNascimento" type="date" value={formulario.dataNascimento} onChange={atualizarCampo} />
+            </div>
+            <div className="campo">
+              <label htmlFor="generoId">Género</label>
+              <select id="generoId" name="generoId" value={formulario.generoId ?? ''} onChange={atualizarCampo}>
+                <option value="">— escolher —</option>
+                {GENEROS.map((g) => <option key={g.id} value={g.id}>{g.texto}</option>)}
+              </select>
+            </div>
+            <div className="campo">
+              <label htmlFor="anoEscolaridadeId">Ano de escolaridade</label>
+              <select id="anoEscolaridadeId" name="anoEscolaridadeId" value={formulario.anoEscolaridadeId ?? ''} onChange={atualizarCampo}>
+                <option value="">Não se aplica</option>
+                {ANOS_ESCOLARIDADE.map((a) => <option key={a.id} value={a.id}>{a.texto}</option>)}
+              </select>
+            </div>
+            <div className="perfil__acoes">
+              <button type="submit" className="botao botao--primario">Guardar alterações</button>
+              <button type="button" className="botao botao--secundario" onClick={cancelarEdicao}>Cancelar</button>
+            </div>
+          </form>
+        ) : (
+        /* Dados pessoais em lista de definições (rótulo + valor) */
         <dl className="perfil__dados">
           <div><dt>Data de nascimento</dt><dd>{formatarData(perfil.dataNascimento)} ({calcularIdade(perfil.dataNascimento)} anos)</dd></div>
           <div><dt>Género</dt><dd>{textoDaOpcao(GENEROS, perfil.generoId)}</dd></div>
           <div><dt>Ano de escolaridade</dt><dd>{textoDaOpcao(ANOS_ESCOLARIDADE, perfil.anoEscolaridadeId)}</dd></div>
           <div><dt>Perfil</dt><dd className="perfil__perfil">{utilizador.perfil}</dd></div>
         </dl>
+        )}
+
+        {!aEditar && (
+          <button type="button" className="botao botao--primario perfil__editar" onClick={iniciarEdicao}>
+            Editar dados
+          </button>
+        )}
 
         {/* Aviso para menores: a conta depende do consentimento parental (RF03) */}
         {menor && (
