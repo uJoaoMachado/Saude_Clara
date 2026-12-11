@@ -27,6 +27,9 @@ function Login() {
     if (erros[name]) setErros((anteriores) => ({ ...anteriores, [name]: '' }))
   }
 
+  // mostrarPalavraPasse: alterna o campo entre texto escondido e visível
+  const [mostrarPalavraPasse, setMostrarPalavraPasse] = useState(false)
+
   // aCarregar: true enquanto se espera pela resposta da API (desativa o botão)
   const [aCarregar, setACarregar] = useState(false)
   // erroServidor: mensagem devolvida pela API (ex.: credenciais erradas)
@@ -97,16 +100,26 @@ function Login() {
 
             <div className="campo">
               <label htmlFor="password">Palavra-passe</label>
-              <input
-                id="password"
-                name="password"
-                type="password"
-                autoComplete="current-password"
-                value={dados.password}
-                onChange={atualizarCampo}
-                aria-invalid={Boolean(erros.password)}
-                aria-describedby={erros.password ? 'erro-password' : undefined}
-              />
+              <div className="campo__com-botao">
+                <input
+                  id="password"
+                  name="password"
+                  type={mostrarPalavraPasse ? 'text' : 'password'}
+                  autoComplete="current-password"
+                  value={dados.password}
+                  onChange={atualizarCampo}
+                  aria-invalid={Boolean(erros.password)}
+                  aria-describedby={erros.password ? 'erro-password' : undefined}
+                />
+                <button
+                  type="button"
+                  className="campo__botao-ver"
+                  onClick={() => setMostrarPalavraPasse(!mostrarPalavraPasse)}
+                  aria-pressed={mostrarPalavraPasse}
+                >
+                  {mostrarPalavraPasse ? 'Esconder' : 'Mostrar'}
+                </button>
+              </div>
               {erros.password && <p id="erro-password" className="campo__erro">{erros.password}</p>}
             </div>
 
