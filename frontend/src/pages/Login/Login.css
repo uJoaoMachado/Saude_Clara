@@ -1,0 +1,70 @@
+/* Página de login: cartão centrado com painel de boas-vindas + formulário */
+.login {
+  display: grid;
+  place-items: center;
+  padding: 3rem 1.25rem;
+  background: var(--cor-fundo-suave);
+  min-height: calc(100vh - 68px - 160px);
+}
+
+.login__cartao {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  width: 100%;
+  max-width: 880px;
+  overflow: hidden;
+  border-radius: 20px;
+  background: var(--cor-branco);
+  box-shadow: var(--sombra);
+}
+
+/* Painel verde com mensagem de boas-vindas */
+.login__painel {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 2.5rem;
+  background: var(--cor-primaria-escura);
+  color: var(--cor-fundo-suave);
+}
+.login__painel h2 { color: var(--cor-branco); margin: 0.5rem 0 0; font-size: 1.8rem; }
+.login__painel p { margin: 0; }
+
+.login__simbolo {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  font-size: 1.6rem;
+}
+
+.login__formulario { padding: 2.5rem; }
+.login__formulario h1 { margin: 0; font-size: 2rem; }
+.login__subtitulo { margin: 0.25rem 0 1.5rem; color: var(--cor-texto-suave); }
+
+/* Campos de formulário (classe genérica .campo, reutilizável noutras páginas) */
+.campo { display: grid; gap: 0.35rem; margin-bottom: 1.1rem; }
+.campo label { font-weight: 600; }
+.campo input {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid #c9d6d8;
+  border-radius: 10px;
+  font: inherit;
+}
+.campo input:focus { border-color: var(--cor-primaria); outline: none; box-shadow: 0 0 0 3px rgba(15, 124, 128, 0.2); }
+
+.login__entrar { width: 100%; margin-top: 0.5rem; }
+
+.login__registo { margin: 1.5rem 0 0; text-align: center; }
+
+/* Telemóvel: esconde o painel e o formulário ocupa o cartão todo */
+@media (max-width: 760px) {
+  .login__cartao { grid-template-columns: 1fr; }
+  .login__painel { display: none; }
+  .login__formulario { padding: 1.75rem; }
+}
