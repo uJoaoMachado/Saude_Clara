@@ -1,7 +1,7 @@
 // Página de perfil (US_B008): o utilizador vê e atualiza os seus dados pessoais.
 import { useEffect, useState } from 'react'
 import { useAuth } from '../../context/AuthContext.jsx'
-import { obterPerfil } from '../../services/perfilService.js'
+import { obterPerfil, atualizarPerfil } from '../../services/perfilService.js'
 import { validarNome, validarEmail, validarDataNascimento } from '../../utils/validacao.js'
 import { GENEROS, ANOS_ESCOLARIDADE, textoDaOpcao } from '../../constants/opcoes.js'
 import './Perfil.css'
@@ -30,7 +30,7 @@ function formatarData(data) {
 }
 
 function Perfil() {
-  const { utilizador, token } = useAuth()
+  const { utilizador, token, atualizarUtilizador } = useAuth()
 
   // perfil: dados vindos da API; aCarregar e erroCarregar: estado do pedido
   const [perfil, setPerfil] = useState(null)
@@ -41,6 +41,10 @@ function Perfil() {
   const [aEditar, setAEditar] = useState(false)
   // formulario: cópia dos dados que o utilizador está a alterar
   const [formulario, setFormulario] = useState(null)
+
+  // aGuardar: true enquanto a API grava; mensagem: resultado da gravação
+  const [aGuardar, setAGuardar] = useState(false)
+  const [mensagem, setMensagem] = useState({ tipo: '', texto: '' })
 
   // erros: mensagem de erro de cada campo do formulário
   const [erros, setErros] = useState({})
@@ -61,6 +65,27 @@ function Perfil() {
     }
     setErros(novosErros)
     return Object.values(novosErros).every((mensagem) => !mensagem)
+  }
+
+  /** Grava as alterações na API e volta ao modo de visualização. */
+  async function guardar(evento) {
+    evento.preventDefault()
+    setMensagem({ tipo: '', texto: '' })
+    if (!validar()) return
+
+    setAGuardar(true)
+    try {
+      const atualizado = await atualizarPerfil(token, utilizador.id, formulario)
+      setPerfil(atualizado)
+      // Atualiza também a sessão, para o cabeçalho mostrar o novo nome
+      atualizarUtilizador({ nome: atualizado.nome, email: atualizado.email })
+      setAEditar(false)
+      setMensagem({ tipo: 'sucesso', texto: 'Os teus dados foram atualizados.' })
+    } catch (erro) {
+      setMensagem({ tipo: 'erro', texto: erro.message })
+    } finally {
+      setAGuardar(false)
+    }
   }
 
   /** Fecha o formulário sem gravar (as alterações são descartadas). */
@@ -93,6 +118,13 @@ function Perfil() {
     <section className="perfil contentor">
       <h1>O meu perfil</h1>
 
+      {/* Mensagem de sucesso ou de erro depois de guardar */}
+      {mensagem.texto && (
+        <div className={`perfil__mensagem perfil__mensagem--${mensagem.tipo}`} role="status">
+          {mensagem.texto}
+        </div>
+      )}
+
       <div className="perfil__cartao">
         {/* Cabeçalho do cartão: avatar com iniciais, nome e email */}
         <div className="perfil__topo">
@@ -105,7 +137,7 @@ function Perfil() {
 
         {aEditar ? (
           /* Formulário de edição */
-          <form className="perfil__formulario" noValidate>
+          <form className="perfil__formulario" noValidate onSubmit={guardar}>
             <div className="campo">
               <label htmlFor="nome">Nome</label>
               <input id="nome" name="nome" value={formulario.nome} onChange={atualizarCampo} autoComplete="name" aria-invalid={Boolean(erros.nome)} />
@@ -136,7 +168,9 @@ function Perfil() {
               </select>
             </div>
             <div className="perfil__acoes">
-              <button type="submit" className="botao botao--primario">Guardar alterações</button>
+              <button type="submit" className="botao botao--primario" disabled={aGuardar}>
+                {aGuardar ? 'A guardar…' : 'Guardar alterações'}
+              </button>
               <button type="button" className="botao botao--secundario" onClick={cancelarEdicao}>Cancelar</button>
             </div>
           </form>
