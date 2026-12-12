@@ -2,6 +2,7 @@
 import { useEffect, useState } from 'react'
 import { useAuth } from '../../context/AuthContext.jsx'
 import { obterPerfil } from '../../services/perfilService.js'
+import { validarNome, validarEmail, validarDataNascimento } from '../../utils/validacao.js'
 import { GENEROS, ANOS_ESCOLARIDADE, textoDaOpcao } from '../../constants/opcoes.js'
 import './Perfil.css'
 
@@ -41,10 +42,25 @@ function Perfil() {
   // formulario: cópia dos dados que o utilizador está a alterar
   const [formulario, setFormulario] = useState(null)
 
+  // erros: mensagem de erro de cada campo do formulário
+  const [erros, setErros] = useState({})
+
   /** Abre o formulário com os valores atuais do perfil. */
   function iniciarEdicao() {
     setFormulario({ ...perfil })
+    setErros({})
     setAEditar(true)
+  }
+
+  /** Valida os campos obrigatórios; devolve true se estiver tudo certo. */
+  function validar() {
+    const novosErros = {
+      nome: validarNome(formulario.nome),
+      email: validarEmail(formulario.email),
+      dataNascimento: validarDataNascimento(formulario.dataNascimento),
+    }
+    setErros(novosErros)
+    return Object.values(novosErros).every((mensagem) => !mensagem)
   }
 
   /** Fecha o formulário sem gravar (as alterações são descartadas). */
@@ -57,6 +73,7 @@ function Perfil() {
   function atualizarCampo(evento) {
     const { name, value } = evento.target
     setFormulario((anterior) => ({ ...anterior, [name]: value }))
+    if (erros[name]) setErros((anteriores) => ({ ...anteriores, [name]: '' }))
   }
 
   // Carrega o perfil uma vez, quando a página abre
@@ -91,15 +108,18 @@ function Perfil() {
           <form className="perfil__formulario" noValidate>
             <div className="campo">
               <label htmlFor="nome">Nome</label>
-              <input id="nome" name="nome" value={formulario.nome} onChange={atualizarCampo} autoComplete="name" />
+              <input id="nome" name="nome" value={formulario.nome} onChange={atualizarCampo} autoComplete="name" aria-invalid={Boolean(erros.nome)} />
+              {erros.nome && <p className="campo__erro">{erros.nome}</p>}
             </div>
             <div className="campo">
               <label htmlFor="email">Email</label>
-              <input id="email" name="email" type="email" value={formulario.email} onChange={atualizarCampo} autoComplete="email" />
+              <input id="email" name="email" type="email" value={formulario.email} onChange={atualizarCampo} autoComplete="email" aria-invalid={Boolean(erros.email)} />
+              {erros.email && <p className="campo__erro">{erros.email}</p>}
             </div>
             <div className="campo">
               <label htmlFor="dataNascimento">Data de nascimento</label>
-              <input id="dataNascimento" name="dataNascimento" type="date" value={formulario.dataNascimento} onChange={atualizarCampo} />
+              <input id="dataNascimento" name="dataNascimento" type="date" value={formulario.dataNascimento} onChange={atualizarCampo} aria-invalid={Boolean(erros.dataNascimento)} />
+              {erros.dataNascimento && <p className="campo__erro">{erros.dataNascimento}</p>}
             </div>
             <div className="campo">
               <label htmlFor="generoId">Género</label>
