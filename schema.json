@@ -1,0 +1,288 @@
+{
+  "genders": {
+    "pk": "id",
+    "unique": [
+      "gender"
+    ],
+    "fks": {}
+  },
+  "schoolyears": {
+    "pk": "id",
+    "unique": [
+      "schoolyear"
+    ],
+    "fks": {}
+  },
+  "userstates": {
+    "pk": "id",
+    "unique": [
+      "state"
+    ],
+    "fks": {}
+  },
+  "roles": {
+    "pk": "id",
+    "unique": [
+      "name"
+    ],
+    "fks": {}
+  },
+  "resourcetypes": {
+    "pk": "id",
+    "unique": [
+      "type"
+    ],
+    "fks": {}
+  },
+  "resourcestates": {
+    "pk": "id",
+    "unique": [
+      "state"
+    ],
+    "fks": {}
+  },
+  "quiztypes": {
+    "pk": "id",
+    "unique": [
+      "type"
+    ],
+    "fks": {}
+  },
+  "qastates": {
+    "pk": "id",
+    "unique": [
+      "state"
+    ],
+    "fks": {}
+  },
+  "contenttypes": {
+    "pk": "id",
+    "unique": [
+      "type"
+    ],
+    "fks": {}
+  },
+  "languages": {
+    "pk": "id",
+    "unique": [
+      "code"
+    ],
+    "fks": {}
+  },
+  "users": {
+    "pk": "id",
+    "unique": [
+      "email"
+    ],
+    "fks": {
+      "gender_id": "genders.id",
+      "schoolyear_id": "schoolyears.id",
+      "userstate_id": "userstates.id"
+    }
+  },
+  "role_user": {
+    "pk": [
+      "role_id",
+      "user_id"
+    ],
+    "unique": [],
+    "fks": {
+      "role_id": "roles.id",
+      "user_id": "users.id"
+    }
+  },
+  "parental_consents": {
+    "pk": "id",
+    "unique": [
+      "user_id",
+      "token"
+    ],
+    "fks": {
+      "user_id": "users.id"
+    }
+  },
+  "healthareas": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "resourcestate_id": "resourcestates.id"
+    }
+  },
+  "news": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "healtharea_id": "healthareas.id",
+      "resourcestate_id": "resourcestates.id"
+    }
+  },
+  "activities": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "healtharea_id": "healthareas.id",
+      "resourcestate_id": "resourcestates.id"
+    }
+  },
+  "contents": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "healtharea_id": "healthareas.id",
+      "resourcestate_id": "resourcestates.id",
+      "contenttype_id": "contenttypes.id"
+    }
+  },
+  "resources": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "healtharea_id": "healthareas.id",
+      "resourcetype_id": "resourcetypes.id",
+      "resourcestate_id": "resourcestates.id"
+    }
+  },
+  "resourcelevels": {
+    "pk": "id",
+    "unique": [
+      [
+        "resource_id",
+        "level"
+      ]
+    ],
+    "fks": {
+      "resource_id": "resources.id",
+      "resourcestate_id": "resourcestates.id"
+    }
+  },
+  "resource_user": {
+    "pk": "id",
+    "unique": [
+      [
+        "user_id",
+        "resource_id"
+      ]
+    ],
+    "fks": {
+      "user_id": "users.id",
+      "resource_id": "resources.id"
+    }
+  },
+  "resourcelevel_user": {
+    "pk": "id",
+    "unique": [
+      [
+        "user_id",
+        "resourcelevel_id"
+      ]
+    ],
+    "fks": {
+      "user_id": "users.id",
+      "resourcelevel_id": "resourcelevels.id"
+    }
+  },
+  "quizzes": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "resource_id": "resources.id",
+      "quiztype_id": "quiztypes.id",
+      "qastate_id": "qastates.id"
+    }
+  },
+  "questions": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "quiz_id": "quizzes.id",
+      "qastate_id": "qastates.id"
+    }
+  },
+  "answers": {
+    "pk": "id",
+    "unique": [],
+    "fks": {
+      "question_id": "questions.id",
+      "qastate_id": "qastates.id"
+    }
+  },
+  "quiz_attempts": {
+    "pk": "id",
+    "unique": [
+      [
+        "user_id",
+        "quiz_id",
+        "attempt_number"
+      ]
+    ],
+    "fks": {
+      "user_id": "users.id",
+      "quiz_id": "quizzes.id"
+    }
+  },
+  "attempt_answers": {
+    "pk": "id",
+    "unique": [
+      [
+        "attempt_id",
+        "question_id"
+      ]
+    ],
+    "fks": {
+      "attempt_id": "quiz_attempts.id",
+      "question_id": "questions.id",
+      "answer_id": "answers.id"
+    }
+  },
+  "certificates": {
+    "pk": "id",
+    "unique": [
+      "attempt_id",
+      "code"
+    ],
+    "fks": {
+      "user_id": "users.id",
+      "resource_id": "resources.id",
+      "attempt_id": "quiz_attempts.id"
+    }
+  },
+  "resource_translations": {
+    "pk": "id",
+    "unique": [
+      [
+        "resource_id",
+        "language_id"
+      ]
+    ],
+    "fks": {
+      "resource_id": "resources.id",
+      "language_id": "languages.id"
+    }
+  },
+  "healtharea_translations": {
+    "pk": "id",
+    "unique": [
+      [
+        "healtharea_id",
+        "language_id"
+      ]
+    ],
+    "fks": {
+      "healtharea_id": "healthareas.id",
+      "language_id": "languages.id"
+    }
+  },
+  "news_translations": {
+    "pk": "id",
+    "unique": [
+      [
+        "news_id",
+        "language_id"
+      ]
+    ],
+    "fks": {
+      "news_id": "news.id",
+      "language_id": "languages.id"
+    }
+  }
+}
