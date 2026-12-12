@@ -51,3 +51,20 @@
   .perfil__dados { grid-template-columns: 1fr; }
   .perfil__cartao { padding: 1.25rem; }
 }
+
+/* Formulário de edição em duas colunas */
+.perfil__formulario { display: grid; grid-template-columns: repeat(2, 1fr); column-gap: 1rem; }
+.perfil__formulario .campo select {
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 1.5px solid #c9d6d8;
+  border-radius: 10px;
+  font: inherit;
+  background: var(--cor-branco);
+}
+.perfil__acoes { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.5rem; }
+.perfil__editar { margin-top: 1.5rem; }
+
+@media (max-width: 640px) {
+  .perfil__formulario { grid-template-columns: 1fr; }
+}
