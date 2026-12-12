@@ -68,3 +68,8 @@
 @media (max-width: 640px) {
   .perfil__formulario { grid-template-columns: 1fr; }
 }
+
+/* Mensagem depois de guardar */
+.perfil__mensagem { margin-bottom: 1rem; padding: 0.75rem 1rem; border-radius: 10px; }
+.perfil__mensagem--sucesso { background: #e6f4ea; border: 1px solid var(--cor-sucesso); color: var(--cor-sucesso); }
+.perfil__mensagem--erro { background: #fdecea; border: 1px solid var(--cor-erro); color: var(--cor-erro); }
