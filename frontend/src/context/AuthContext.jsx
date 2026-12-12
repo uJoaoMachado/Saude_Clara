@@ -24,12 +24,26 @@ export function AuthProvider({ children }) {
     setSessao(null)
   }
 
+  /**
+   * Atualiza os dados do utilizador guardados na sessão (ex.: depois de mudar
+   * o nome no perfil), para o cabeçalho mostrar logo o valor novo.
+   */
+  function atualizarUtilizador(dadosNovos) {
+    setSessao((anterior) => {
+      const nova = { ...anterior, utilizador: { ...anterior.utilizador, ...dadosNovos } }
+      // Mantém a sessão no mesmo armazenamento onde já estava
+      authService.guardarSessao(nova, Boolean(localStorage.getItem('saudeclara.sessao')))
+      return nova
+    })
+  }
+
   const valor = {
     utilizador: sessao?.utilizador ?? null,
     token: sessao?.token ?? null,
     autenticado: Boolean(sessao),
     entrar,
     sair,
+    atualizarUtilizador,
   }
 
   return <AuthContext.Provider value={valor}>{children}</AuthContext.Provider>

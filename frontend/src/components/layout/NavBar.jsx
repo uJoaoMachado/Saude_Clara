@@ -55,7 +55,12 @@ function NavBar() {
         ))}
         {autenticado ? (
           <>
-            <li className="navbar__ola">Olá, {utilizador.nome.split(' ')[0]}</li>
+            <li>
+              {/* O nome leva ao perfil do utilizador (US_B008) */}
+              <NavLink to="/perfil" className="navbar__ligacao" onClick={fecharMenu}>
+                Olá, {utilizador.nome.split(' ')[0]}
+              </NavLink>
+            </li>
             <li>
               <button type="button" className="navbar__botao navbar__botao--sair" onClick={terminarSessao}>
                 Sair
