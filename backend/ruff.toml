@@ -1,0 +1,2 @@
+# Os módulos do backend (config, db, auth...) contam como código do projeto
+src = ["."]
