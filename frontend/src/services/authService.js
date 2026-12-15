@@ -64,3 +64,8 @@ export function terminarSessao() {
   localStorage.removeItem(CHAVE_SESSAO)
   sessionStorage.removeItem(CHAVE_SESSAO)
 }
+
+// O registo utiliza a API real; não guarda palavras-passe no browser.
+export async function registar(dados) {
+  return pedido('/api/auth/register', { metodo: 'POST', corpo: dados })
+}
