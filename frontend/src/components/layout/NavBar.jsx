@@ -1,7 +1,8 @@
 // Menu de navegação principal.
 // NavLink marca automaticamente a página atual com a classe "active".
 import { useState } from 'react'
-import { NavLink } from 'react-router-dom'
+import { NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../../context/AuthContext.jsx'
 import './NavBar.css'
 
 // Lista de ligações públicas (páginas da US_B007). Fica num array para ser
@@ -19,6 +20,17 @@ function NavBar() {
 
   // Fecha o menu depois de escolher uma página (no telemóvel).
   const fecharMenu = () => setMenuAberto(false)
+
+  // Sessão do utilizador: decide se mostra "Entrar" ou o nome + "Sair"
+  const { autenticado, utilizador, sair } = useAuth()
+  const navegar = useNavigate()
+
+  /** Termina a sessão e volta à página inicial. */
+  function terminarSessao() {
+    sair()
+    fecharMenu()
+    navegar('/')
+  }
 
   return (
     <nav className="navbar" aria-label="Navegação principal">
@@ -41,9 +53,20 @@ function NavBar() {
             </NavLink>
           </li>
         ))}
-        <li>
-          <NavLink to="/login" className="navbar__botao" onClick={fecharMenu}>Entrar</NavLink>
-        </li>
+        {autenticado ? (
+          <>
+            <li className="navbar__ola">Olá, {utilizador.nome.split(' ')[0]}</li>
+            <li>
+              <button type="button" className="navbar__botao navbar__botao--sair" onClick={terminarSessao}>
+                Sair
+              </button>
+            </li>
+          </>
+        ) : (
+          <li>
+            <NavLink to="/login" className="navbar__botao" onClick={fecharMenu}>Entrar</NavLink>
+          </li>
+        )}
       </ul>
     </nav>
   )

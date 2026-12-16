@@ -27,3 +27,16 @@ frontend/
     ├── components/layout/  # Header, NavBar, Footer e Layout
     └── pages/              # uma pasta/ficheiro por página
 ```
+
+## Login (US_B006)
+A página `/login` usa `services/authService.js`. Enquanto a API de login (US_B011)
+não estiver pronta, com `VITE_USE_MOCK=true` no `.env` podes entrar com:
+
+| Email | Palavra-passe | Perfil |
+|---|---|---|
+| ana@saudeclara.pt | Saude123! | Utilizador registado |
+| manager@saudeclara.pt | Manager123! | Manager |
+
+Quando o backend estiver pronto, basta pôr `VITE_USE_MOCK=false`. O frontend
+espera `POST /api/auth/login` com `{ email, password }` e a resposta
+`{ token, utilizador: { id, nome, email, perfil } }` (ou `401` com `{ erro }`).
