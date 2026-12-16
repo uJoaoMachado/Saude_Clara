@@ -20,7 +20,7 @@ function Footer() {
         </ul>
       </div>
       <p className="rodape__direitos">
-        © {anoAtual} Projeto ALFAS · ISTEC Porto · Sistemas Multimédia I
+        © {anoAtual} Projeto Saúde-Clara (consórcio ALFAS) · ISTEC Porto · Sistemas Multimédia I
       </p>
     </footer>
   )

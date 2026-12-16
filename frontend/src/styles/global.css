@@ -4,24 +4,25 @@
  * todos os componentes usem a mesma identidade visual (guia de estilo).
  */
 :root {
-  /* Paleta */
-  --cor-primaria: #0f7c80;        /* verde-azulado: botões e ligações */
-  --cor-primaria-escura: #0f5257; /* títulos, cabeçalho e rodapé */
-  --cor-fundo-suave: #eaf4f3;     /* cartões e secções */
-  --cor-destaque: #f2b84b;        /* chamadas de atenção */
-  --cor-texto: #1b2b34;
-  --cor-texto-suave: #5b6b74;
+  /* Paleta (igual ao guia visual do Figma) */
+  --cor-primaria: #147a73;        /* verde principal: botões e ligações */
+  --cor-primaria-escura: #12383f; /* verde petróleo: títulos, cabeçalho e rodapé */
+  --cor-fundo-suave: #def2eb;     /* verde suave: etiquetas, cartões e realces */
+  --cor-fundo: #f6faf9;           /* fundo das páginas */
+  --cor-destaque: #f2ba4d;        /* chamadas de atenção */
+  --cor-texto: #12383f;
+  --cor-texto-suave: #637a7a;     /* legendas; usar sobre fundo branco (contraste 4,6:1) */
   --cor-erro: #c0392b;
   --cor-sucesso: #1e8449;
   --cor-branco: #ffffff;
 
   /* Tipografia */
-  --fonte-base: 'Segoe UI', Roboto, Arial, sans-serif;
-  --fonte-titulos: Cambria, Georgia, serif;
+  --fonte-base: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
+  --fonte-titulos: 'Inter', system-ui, -apple-system, 'Segoe UI', Arial, sans-serif;
 
   /* Medidas */
   --raio: 12px;
-  --sombra: 0 4px 16px rgba(15, 82, 87, 0.12);
+  --sombra: 0 4px 16px rgba(18, 56, 63, 0.12);
   --largura-max: 1120px;
 }
 
@@ -32,7 +33,7 @@ body {
   margin: 0;
   font-family: var(--fonte-base);
   color: var(--cor-texto);
-  background: var(--cor-branco);
+  background: var(--cor-fundo);
   line-height: 1.5;
 }
 
