@@ -1,45 +1,59 @@
-# ALFAS — Plataforma de Literacia em Saúde para Jovens
+# Saúde-Clara — Plataforma de Literacia em Saúde para Jovens
 
 **Projeto Integrador — Sistemas Multimédia I | ISTEC Porto | 2026/2027**
 
 ## Sobre o projeto
-O ALFAS é uma plataforma web de literacia em saúde dirigida principalmente a jovens do 3.º ciclo e do ensino secundário. Prevê webinars, workshops, biblioteca virtual, notícias e agenda de atividades.
+A Saúde-Clara é uma plataforma web de literacia em saúde dirigida principalmente a jovens do 3.º ciclo e do ensino secundário, pedida pelo consórcio **ALFAS**. Prevê webinars, workshops, biblioteca virtual, notícias e agenda de atividades.
 
-Os utilizadores registados poderão inscrever-se em recursos formativos, responder a um questionário de diagnóstico antes da formação e a um questionário final depois, consultar resultados e obter badges e certificados mediante os critérios definidos pelo projeto.
+Os utilizadores registados podem inscrever-se em recursos formativos, responder a um questionário inicial e a um final, consultar resultados e obter badges e certificados.
 
-## Tecnologias previstas
-- **Frontend:** React
-- **Backend:** Python com Flask
-- **Base de dados:** MySQL ou SQL Server (a selecionar pela equipa)
+## Tecnologias
+- **Frontend:** React (Vite)
+- **Backend:** Python com Flask (API REST com JWT)
+- **Base de dados:** SQLite simples, com dados de exemplo, criada automaticamente no primeiro arranque. A base de dados completa é trabalhada noutra unidade curricular, por isso aqui só existem as tabelas usadas na plataforma.
 
-## Organização inicial do repositório
+## Organização do repositório
 ```text
-ALFAS/
-├── frontend/           # Aplicação React (a desenvolver)
-├── backend/            # API Flask (a desenvolver)
-├── docs/               # Documentação e diagramas
-├── .github/            # Modelo de Pull Request
-├── .gitignore          # Ficheiros ignorados pelo Git
-├── CONTRIBUTING.md     # Regras de branches e colaboração
-└── README.md           # Apresentação do projeto
+├── frontend/           # Aplicação React
+├── backend/            # API Flask, esquema e dados de exemplo (SQLite)
+├── docs/               # Documentação (ex.: teste de usabilidade)
+├── .github/workflows/  # CI (build, lint e testes)
+├── CONTRIBUTING.md     # Branches, commits e Pull Requests
+└── README.md
 ```
 
-**Estado:** repositório inicial de planeamento da Sprint A. As pastas `frontend/` e `backend/` ainda não representam uma implementação funcional.
+## Como executar
+**Backend** (http://localhost:5000):
+```bash
+cd backend
+pip install -r requirements.txt
+python app.py
+python -m pytest        # testes
+```
+**Frontend** (http://localhost:5173):
+```bash
+cd frontend
+npm install
+npm run dev
+npm test                # testes
+```
+Documentação da API: [backend/API_DOCS.md](backend/API_DOCS.md). Contas de teste: ver a secção 3 desse ficheiro.
 
-## Perfis previstos
+## Perfis
 - **Convidado:** consulta conteúdos públicos e efetua registo.
 - **Utilizador registado:** inscreve-se em recursos, responde a questionários e consulta recompensas.
 - **Manager:** gere conteúdos formativos, questionários e estatísticas.
 - **Administrador:** gere também utilizadores, perfis, estados de conta e permissões.
 
-## Trabalho da Sprint A
-- **US_A002:** análise e atualização dos casos de uso do Frontoffice e Backoffice.
-- **US_A004:** elaboração do Modelo de Domínio.
-- **US_A006:** preparação do repositório GitHub e das regras de colaboração.
+## Estado
+- **Sprint A:** planeamento, requisitos, casos de uso, modelo de domínio e repositório.
+- **Sprint B:** protótipo UI/UX (Figma), frontend base (login, registo, perfil e páginas públicas), API (registo, login, perfil e métricas), dados de exemplo, testes automáticos, CI e plano de teste de usabilidade.
+
+## Equipa
+João Machado, Gabriel Correia, Vasco Martins, Miguel Meira e Rafael Costa.
 
 ## Colaboração
-Consultar [CONTRIBUTING.md](CONTRIBUTING.md) para regras de branches, commits e Pull Requests.
-
+Ver [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## Privacidade e segurança
-Não publicar palavras-passe, chaves de API, tokens, dados pessoais reais nem ficheiros `.env` com credenciais.
+Não publicar palavras-passe, chaves de API, tokens, dados pessoais reais nem ficheiros `.env`. As contas de `backend/database/seed.py` são fictícias, só para desenvolvimento.
