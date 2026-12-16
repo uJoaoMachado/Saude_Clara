@@ -1,0 +1,66 @@
+.navbar__lista {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.navbar__ligacao {
+  color: var(--cor-texto);
+  text-decoration: none;
+  font-weight: 500;
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+/* Página atual (classe "active" posta pelo NavLink) */
+.navbar__ligacao.active,
+.navbar__ligacao:hover {
+  color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
+}
+
+/* Botão "Entrar" em destaque */
+.navbar__botao {
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  background: var(--cor-primaria);
+  color: var(--cor-branco);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.navbar__botao:hover { background: var(--cor-primaria-escura); }
+
+/* Botão do menu: escondido em ecrãs grandes */
+.navbar__alternar {
+  display: none;
+  border: 0;
+  background: none;
+  font-size: 1.6rem;
+  color: var(--cor-primaria-escura);
+  cursor: pointer;
+}
+
+/* Ecrãs pequenos (telemóvel): menu vertical que abre e fecha */
+@media (max-width: 760px) {
+  .navbar__alternar { display: block; }
+
+  .navbar__lista {
+    display: none;
+    position: absolute;
+    top: 68px;
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.25rem;
+    background: var(--cor-branco);
+    box-shadow: var(--sombra);
+  }
+
+  .navbar__lista--aberta { display: flex; }
+}
