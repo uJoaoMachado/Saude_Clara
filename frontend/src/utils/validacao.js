@@ -14,3 +14,16 @@ export function validarPalavraPasse(password) {
   if (!password) return 'Indica a tua palavra-passe.'
   return ''
 }
+
+export function validarNome(nome) {
+  if (!nome.trim()) return 'Indica o teu nome.'
+  if (nome.trim().length < 3) return 'O nome deve ter pelo menos 3 letras.'
+  return ''
+}
+
+/** A data de nascimento é obrigatória e não pode ser no futuro. */
+export function validarDataNascimento(data) {
+  if (!data) return 'Indica a tua data de nascimento.'
+  if (new Date(data) > new Date()) return 'A data de nascimento não pode ser no futuro.'
+  return ''
+}

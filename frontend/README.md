@@ -40,3 +40,13 @@ não estiver pronta, com `VITE_USE_MOCK=true` no `.env` podes entrar com:
 Quando o backend estiver pronto, basta pôr `VITE_USE_MOCK=false`. O frontend
 espera `POST /api/auth/login` com `{ email, password }` e a resposta
 `{ token, utilizador: { id, nome, email, perfil } }` (ou `401` com `{ erro }`).
+
+## Perfil (US_B008)
+A página `/perfil` só abre com sessão iniciada (`components/auth/RotaProtegida.jsx`).
+Mostra os dados do utilizador e permite editá-los (nome, email, data de nascimento,
+género e ano de escolaridade). Usa `services/perfilService.js`, que espera da API (US_B012):
+
+- `GET /api/perfil` → `{ id, nome, email, dataNascimento, generoId, anoEscolaridadeId, fotoUrl }`
+- `PUT /api/perfil` com os mesmos campos → perfil atualizado (ou `400` com `{ erro }`)
+
+No modo simulado as alterações ficam guardadas no `localStorage` do browser.
