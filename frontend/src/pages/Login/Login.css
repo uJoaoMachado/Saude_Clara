@@ -56,7 +56,7 @@
   border-radius: 10px;
   font: inherit;
 }
-.campo input:focus { border-color: var(--cor-primaria); outline: none; box-shadow: 0 0 0 3px rgba(15, 124, 128, 0.2); }
+.campo input:focus { border-color: var(--cor-primaria); outline: none; box-shadow: 0 0 0 3px rgba(20, 122, 115, 0.2); }
 
 .login__entrar { width: 100%; margin-top: 0.5rem; }
 
