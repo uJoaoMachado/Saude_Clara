@@ -1,116 +1,46 @@
-
 name: Saúde Clara CI
-
 on:
   push:
-    branches: [main]
   pull_request:
-    branches: [main]
   workflow_dispatch:
-
+permissions:
+  contents: read
 jobs:
-  ci:
-    name: Build e verificações
+  frontend:
     runs-on: ubuntu-latest
-
+    defaults:
+      run:
+        working-directory: frontend
     steps:
-      - name: Obter código
-        uses: actions/checkout@v4
-
-      - name: Verificar frontend
-        id: frontend
-        run: |
-          if [ -f frontend/package.json ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      # A cache do npm só funciona se existir package-lock.json; sem ele o
-      # setup-node falha. Por isso há duas variantes deste passo.
-      - name: Verificar package-lock.json
-        id: lockfile
-        run: |
-          if [ -f frontend/package-lock.json ]; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Preparar Node.js (com cache)
-        if: steps.frontend.outputs.exists == 'true' && steps.lockfile.outputs.exists == 'true'
-        uses: actions/setup-node@v4
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-
-      - name: Preparar Node.js (sem cache)
-        if: steps.frontend.outputs.exists == 'true' && steps.lockfile.outputs.exists == 'false'
-        uses: actions/setup-node@v4
-        with:
-          node-version: 20
-
-      - name: Instalar dependências do frontend
-        if: steps.frontend.outputs.exists == 'true'
-        working-directory: frontend
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+  backend:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verificar disponibilidade do Flask
+        id: flask
         run: |
-          if [ -f package-lock.json ]; then
-            npm ci
+          if [ -f backend/app.py ]; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            npm install
+            echo "::warning::Backend Flask ainda ausente. Pytest pendente de integração."
+            echo "Pytest não executado. Falta integrar backend/app.py." >> "$GITHUB_STEP_SUMMARY"
           fi
-
-      - name: Build do React
-        if: steps.frontend.outputs.exists == 'true'
-        working-directory: frontend
-        run: npm run build --if-present
-
-      - name: Testes do frontend
-        if: steps.frontend.outputs.exists == 'true'
-        working-directory: frontend
-        run: npm test --if-present
-
-      - name: Verificar backend
-        id: backend
-        run: |
-          if [ -d backend ] && find backend -name '*.py' -print -quit | grep -q .; then
-            echo "exists=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "exists=false" >> "$GITHUB_OUTPUT"
-          fi
-
-      - name: Preparar Python
-        if: steps.backend.outputs.exists == 'true'
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-
-      - name: Instalar dependências do backend
-        if: steps.backend.outputs.exists == 'true'
-        run: |
-          if [ -f backend/requirements.txt ]; then
-            pip install -r backend/requirements.txt
-          fi
-          pip install pytest ruff
-
-      - name: Verificar qualidade do Python
-        if: steps.backend.outputs.exists == 'true'
-        run: ruff check backend
-
-      - name: Verificar sintaxe Python
-        if: steps.backend.outputs.exists == 'true'
-        run: python -m compileall -q backend
-
-      - name: Executar testes do backend
-        if: steps.backend.outputs.exists == 'true'
-        run: |
-          if [ -d backend/tests ]; then
-            python -m pytest backend/tests
-          else
-            echo "Ainda não existem testes do backend."
-          fi
-
-      - name: Projeto ainda sem código
-        if: steps.frontend.outputs.exists == 'false' && steps.backend.outputs.exists == 'false'
-        run: echo "Pipeline preparado. Aguardando implementação do frontend e backend."
+      - run: python -m pip install ruff
+      - if: steps.flask.outputs.ready == 'true'
+        run: python -m pip install -r backend/requirements.txt pytest
+      - run: ruff check backend
+      - run: python -m compileall -q backend
+      - if: steps.flask.outputs.ready == 'true'
+        run: python -m pytest backend/tests
