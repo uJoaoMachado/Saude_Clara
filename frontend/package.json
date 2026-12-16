@@ -2,7 +2,7 @@
   "name": "saude-clara-frontend",
   "private": true,
   "version": "0.1.0",
-  "description": "Frontend React da plataforma Saúde-Clara (ALFAS) — Sprint B",
+  "description": "Frontend React da plataforma Saúde-Clara — Sprint B",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,6 +11,7 @@
     "test": "node --test"
   },
   "dependencies": {
+    "@fontsource/inter": "^5.2.0",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "react-router-dom": "^7.9.0"
