@@ -1,0 +1,5 @@
+.publicas { padding-block: 2rem; }
+.publicas__grelha { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); gap: 1.25rem; margin-block: 2rem; }
+.publicas__cartao { background: var(--cor-branco); border: 1px solid #c9d6d8; border-radius: 16px; padding: 1.5rem; box-shadow: var(--sombra); }
+.publicas__cartao h2 { font-size: 1.25rem; margin-top: 0; }
+.publicas__nota { color: var(--cor-texto-suave); font-size: .9rem; }
