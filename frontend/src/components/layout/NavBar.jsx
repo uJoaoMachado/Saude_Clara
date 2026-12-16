@@ -68,9 +68,10 @@ function NavBar() {
             </li>
           </>
         ) : (
-          <li>
-            <NavLink to="/login" className="navbar__botao" onClick={fecharMenu}>Entrar</NavLink>
-          </li>
+          <>
+            <li><NavLink to="/registo" className="navbar__ligacao" onClick={fecharMenu}>Criar conta</NavLink></li>
+            <li><NavLink to="/login" className="navbar__botao" onClick={fecharMenu}>Entrar</NavLink></li>
+          </>
         )}
       </ul>
     </nav>
