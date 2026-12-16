@@ -1,4 +1,4 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from functools import wraps
 
 import jwt
@@ -14,7 +14,7 @@ def create_session_token(user_id, email, expires_hours=8):
     payload = {
         "sub": str(user_id),
         "email": email,
-        "exp": datetime.now(timezone.utc) + timedelta(hours=expires_hours),
+        "exp": datetime.now(UTC) + timedelta(hours=expires_hours),
     }
     return jwt.encode(payload, Config.JWT_SECRET_KEY, algorithm="HS256")
 
