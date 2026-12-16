@@ -35,7 +35,7 @@
   margin: 0;
 }
 .perfil__dados div { padding: 1rem; border-radius: 12px; background: var(--cor-fundo-suave); }
-.perfil__dados dt { font-size: 0.85rem; color: var(--cor-texto-suave); }
+.perfil__dados dt { font-size: 0.85rem; color: var(--cor-texto); font-weight: 600; }
 .perfil__dados dd { margin: 0.2rem 0 0; font-weight: 600; }
 .perfil__perfil { text-transform: capitalize; }
 

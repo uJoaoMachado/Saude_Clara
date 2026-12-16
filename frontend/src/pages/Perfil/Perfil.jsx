@@ -75,7 +75,13 @@ function Perfil() {
 
     setAGuardar(true)
     try {
-      const atualizado = await atualizarPerfil(token, utilizador.id, formulario)
+      // Os <select> devolvem texto ("10"); a API espera números (ou null se vazio)
+      const dados = {
+        ...formulario,
+        generoId: formulario.generoId ? Number(formulario.generoId) : null,
+        anoEscolaridadeId: formulario.anoEscolaridadeId ? Number(formulario.anoEscolaridadeId) : null,
+      }
+      const atualizado = await atualizarPerfil(token, utilizador.id, dados)
       setPerfil(atualizado)
       // Atualiza também a sessão, para o cabeçalho mostrar o novo nome
       atualizarUtilizador({ nome: atualizado.nome, email: atualizado.email })
