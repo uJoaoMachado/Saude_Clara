@@ -42,7 +42,8 @@ h1, h2, h3 { font-family: var(--fonte-titulos); color: var(--cor-primaria-escura
 a { color: var(--cor-primaria); }
 
 /* Foco visível para quem navega com teclado (acessibilidade) */
-:focus-visible { outline: 3px solid var(--cor-destaque); outline-offset: 2px; }
+:focus-visible { outline: 3px solid var(--cor-primaria-escura); outline-offset: 2px; }
+.rodape :focus-visible { outline-color: var(--cor-branco); }
 
 /* Contentor centrado usado pelas páginas */
 .contentor { width: 100%; max-width: var(--largura-max); margin: 0 auto; padding: 0 1.25rem; }
