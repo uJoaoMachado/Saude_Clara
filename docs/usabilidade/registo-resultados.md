@@ -1,15 +1,15 @@
 # Registo de resultados do teste de usabilidade
 
-Legenda do resultado (igual à `folha-observador.md`): **OK** sem ajuda · **AJ** com ajuda · **X** não concluiu
+Legenda do resultado: ✅ sem ajuda · 🟡 com ajuda · ❌ não concluiu
 
 ## Participantes
-| ID | Ano | Data | Autorização EE (se < 18) |
-|---|---|---|---|
-| P1 | | | ☐ |
-| P2 | | | ☐ |
-| P3 | | | ☐ |
-| P4 | | | ☐ |
-| P5 | | | ☐ |
+| ID | Ano | Dispositivo | Data | Autorização EE (se < 18) |
+|---|---|---|---|---|
+| P1 | | | | ☐ |
+| P2 | | | | ☐ |
+| P3 | | | | ☐ |
+| P4 | | | | ☐ |
+| P5 | | | | ☐ |
 
 ## Resultados por tarefa
 | Tarefa | P1 | P2 | P3 | P4 | P5 | Taxa de sucesso | Tempo médio |
@@ -18,7 +18,7 @@ Legenda do resultado (igual à `folha-observador.md`): **OK** sem ajuda · **AJ*
 | T2 Palavra-passe errada | | | | | | | |
 | T3 Ver ano no perfil | | | | | | | |
 | T4 Editar e guardar | | | | | | | |
-| T5 Menu (janela estreita) | | | | | | | |
+| T5 Menu no telemóvel | | | | | | | |
 | T6 Sair | | | | | | | |
 
 ## Pontuação SUS
